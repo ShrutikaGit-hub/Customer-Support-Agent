@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentDesk — Customer Support</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">AGENTIC AI DEMO</div>
+      <h1>AgentDesk<span>.</span></h1>
+      <p>A multi-agent customer-support desk with transparent MCP tool calls.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel request-panel">
+        <div class="panel-title"><span class="dot green"></span> Customer request</div>
+        <label for="question">What can we help with?</label>
+        <textarea id="question" placeholder="e.g. Where is my order ORD-1042?"></textarea>
+        <button id="send">Ask AgentDesk <span>→</span></button>
+        <div class="suggestions">
+          <button data-question="Where is my order ORD-1042?">Track an order</button>
+          <button data-question="I want a refund for my order.">Request a refund</button>
+          <button data-question="I cannot reset my password.">Password help</button>
+        </div>
+      </div>
+
+      <div class="panel response-panel">
+        <div class="panel-title"><span class="dot blue"></span> Agent response</div>
+        <div id="empty" class="empty-state">Your support answer and agent activity will appear here.</div>
+        <div id="result" hidden>
+          <div id="agent-badge"></div>
+          <p id="answer"></p>
+          <div class="trace-heading">Decision trace</div>
+          <div id="trace"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture">
+      <div><strong>Coordinator</strong><small>routes requests</small></div><i>→</i>
+      <div><strong>Specialist agents</strong><small>solve the issue</small></div><i>→</i>
+      <div class="mcp"><strong>MCP tools</strong><small>CRM · Knowledge base</small></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
